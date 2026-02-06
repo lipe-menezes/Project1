@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:5000";
+const API_BASE = "https://project1-ptng.onrender.com";
 
 export function saveToken(token) {
   localStorage.setItem("token", token);
