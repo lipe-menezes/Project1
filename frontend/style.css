@@ -1,0 +1,13 @@
+body { font-family: Arial, sans-serif; background: #f6f7fb; margin: 0; }
+.container { max-width: 420px; margin: 40px auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+h1 { font-size: 20px; margin: 0 0 16px; }
+label { display: block; margin: 10px 0 6px; }
+input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ddd; }
+button { width: 100%; padding: 10px; border: 0; border-radius: 10px; margin-top: 12px; cursor: pointer; }
+.small { margin-top: 12px; font-size: 14px; }
+a { text-decoration: none; }
+.msg { margin-top: 10px; font-size: 14px; }
+.msg.ok { color: #137333; }
+.msg.err { color: #b3261e; }
+.row { display:flex; gap:10px; }
+.row button { width: auto; flex: 1; }

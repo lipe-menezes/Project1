@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadastro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Criar conta</h1>
+
+    <label>Nome</label>
+    <input id="name" placeholder="Seu nome" />
+
+    <label>Email</label>
+    <input id="email" placeholder="seu@email.com" />
+
+    <label>Senha</label>
+    <input id="password" type="password" placeholder="mínimo 6 caracteres" />
+
+    <button id="btn">Cadastrar</button>
+    <div id="msg" class="msg"></div>
+
+    <div class="small">
+      Já tem conta? <a href="login.html">Entrar</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { apiPost, saveToken } from "./api.js";
+
+    const btn = document.getElementById("btn");
+    const msg = document.getElementById("msg");
+
+    btn.onclick = async () => {
+      msg.className = "msg";
+      msg.textContent = "";
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      try {
+        const data = await apiPost("/auth/register", { name, email, password });
+        saveToken(data.token);
+        msg.className = "msg ok";
+        msg.textContent = "Cadastro feito! Indo para o perfil...";
+        setTimeout(() => (window.location.href = "profile.html"), 800);
+      } catch (e) {
+        msg.className = "msg err";
+        msg.textContent = e.message;
+      }
+    };
+  </script>
+</body>
+</html>

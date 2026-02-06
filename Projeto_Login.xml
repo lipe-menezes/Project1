@@ -1,0 +1,12 @@
+projeto-login/
+  backend/
+    app.py
+    requirements.txt
+    database.db   (vai ser criado)
+  frontend/
+    index.html
+    login.html
+    register.html
+    profile.html
+    style.css
+    api.js

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meu Perfil</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Meu Perfil</h1>
+    <div id="content">Carregando...</div>
+
+    <div class="row">
+      <button id="logout">Sair</button>
+      <button id="goLogin">Ir para Login</button>
+    </div>
+
+    <div id="msg" class="msg"></div>
+  </div>
+
+  <script type="module">
+    import { apiGet, clearToken, getToken } from "./api.js";
+
+    const content = document.getElementById("content");
+    const msg = document.getElementById("msg");
+
+    document.getElementById("logout").onclick = () => {
+      clearToken();
+      window.location.href = "login.html";
+    };
+
+    document.getElementById("goLogin").onclick = () => {
+      window.location.href = "login.html";
+    };
+
+    async function load() {
+      if (!getToken()) {
+        content.textContent = "Você não está logado.";
+        return;
+      }
+      try {
+        const me = await apiGet("/me");
+        content.innerHTML = `
+          <p><b>Nome:</b> ${me.name}</p>
+          <p><b>Email:</b> ${me.email}</p>
+        `;
+      } catch (e) {
+        msg.className = "msg err";
+        msg.textContent = e.message;
+        content.textContent = "Falha ao carregar perfil.";
+      }
+    }
+
+    load();
+  </script>
+</body>
+</html>
